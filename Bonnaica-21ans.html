@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Naïca — 21 ans ✨</title>
+
+<!--
+  ================================================================
+  COMMENT PERSONNALISER CETTE PAGE :
+  - Cherche les blocs marqués [À MODIFIER] et remplace le texte.
+  - Ce fichier fonctionne déjà tel quel en double-cliquant dessus,
+    sans connexion internet ni hébergement (seule la police
+    Google Fonts a besoin du web pour son plus bel affichage ;
+    sans connexion, une jolie police de secours prend le relais).
+  - Pour un QR code qui l'ouvre depuis un téléphone, il faudra
+    quand même le mettre en ligne (Netlify Drop, GitHub Pages...)
+    pour obtenir un lien à encoder dans le QR — dis-le-moi une
+    fois l'URL prête, je génère le QR code pour toi.
+  ================================================================
+-->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Work+Sans:wght@300;400;500;600&display=swap');
+
+  :root{
+    --ink:#0b0a14;
+    --ink-deep:#060509;
+    --amethyst:#4b2e83;
+    --crystal:#9b7ede;
+    --gold:#e8c888;
+    --rose:#e3a6b4;
+    --cream:#f3eee9;
+    --cream-dim:#cfc7c0;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{
+    scroll-behavior:smooth;
+    color-scheme: dark;
+    background-color:var(--ink);
+  }
+
+  body{
+    background-color:var(--ink);
+    color:var(--cream);
+    font-family:'Work Sans', -apple-system, "Segoe UI", sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  h1,h2,.serif{ font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
+
+  .eyebrow{
+    font-family:'Work Sans', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.35em;
+    font-size:0.72rem;
+    color:var(--crystal);
+    font-weight:500;
+  }
+
+  /* ---------- FOND — pétales flottants ambiants ---------- */
+  #petal-field{
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:1;
+    overflow:hidden;
+  }
+  .drift-petal{
+    position:absolute;
+    top:-5%;
+    width:10px; height:14px;
+    background:linear-gradient(180deg, var(--rose), var(--gold));
+    border-radius:50% 50% 50% 0%;
+    opacity:0.35;
+    animation-name: drift;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  @keyframes drift{
+    0%{ transform:translateY(-10vh) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.4; }
+    90%{ opacity:0.3; }
+    100%{ transform:translateY(110vh) translateX(40px) rotate(340deg); opacity:0; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:6vh 6vw;
+    background:
+      radial-gradient(ellipse at 50% 15%, rgba(155,126,222,0.28), transparent 55%),
+      radial-gradient(ellipse at 82% 85%, rgba(232,200,136,0.12), transparent 50%),
+      radial-gradient(ellipse at 10% 80%, rgba(227,166,180,0.10), transparent 45%),
+      linear-gradient(180deg, var(--ink-deep) 0%, var(--ink) 60%, #100c1d 100%);
+    overflow:hidden;
+    z-index:2;
+  }
+
+  #sparkles{ position:absolute; inset:0; pointer-events:none; }
+  .sparkle{
+    position:absolute;
+    width:3px; height:3px;
+    background:var(--cream);
+    border-radius:50%;
+    opacity:0.15;
+    animation:twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.1; transform:scale(1); }
+    50%{ opacity:0.9; transform:scale(1.6); }
+  }
+
+  .gem-wrap{
+    position:relative;
+    width:190px; height:190px;
+    margin-bottom:2.2rem;
+    display:flex; align-items:center; justify-content:center;
+    animation: float 6s ease-in-out infinite, rise 1.1s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes float{
+    0%,100%{ transform:translateY(0px); }
+    50%{ transform:translateY(-10px); }
+  }
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(24px) scale(0.85); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  .gem{
+    position:absolute; inset:0;
+    clip-path: polygon(50% 0%, 85% 22%, 100% 62%, 72% 100%, 28% 100%, 0% 62%, 15% 22%);
+    background:
+      linear-gradient(155deg, rgba(232,200,136,0.9), rgba(155,126,222,0.55) 45%, rgba(75,46,131,0.9) 100%);
+    box-shadow: 0 0 70px rgba(155,126,222,0.4);
+  }
+  .gem::before{
+    content:"";
+    position:absolute; inset:0;
+    clip-path: polygon(50% 0%, 85% 22%, 100% 62%, 72% 100%, 28% 100%, 0% 62%, 15% 22%);
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.55) 48%, transparent 62%);
+    background-size:260% 260%;
+    animation: shine 5s ease-in-out infinite;
+    mix-blend-mode:screen;
+  }
+  .gem-facet-line{
+    position:absolute; inset:0;
+    clip-path: polygon(50% 0%, 85% 22%, 100% 62%, 72% 100%, 28% 100%, 0% 62%, 15% 22%);
+    border:1px solid rgba(255,255,255,0.15);
+  }
+  @keyframes shine{
+    0%{ background-position:120% -20%; }
+    50%{ background-position:-20% 120%; }
+    100%{ background-position:120% -20%; }
+  }
+  .gem-number{
+    position:relative;
+    font-weight:600;
+    font-size:3.6rem;
+    color:var(--ink-deep);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+    z-index:2;
+  }
+
+  .hero h1{
+    font-size:clamp(2.6rem, 9vw, 4.2rem);
+    font-style:italic;
+    font-weight:500;
+    letter-spacing:0.02em;
+    background:linear-gradient(90deg, var(--gold), var(--cream) 40%, var(--rose));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:0.6rem;
+    animation: rise 1.1s 0.15s cubic-bezier(.2,.8,.3,1) both;
+  }
+
+  .hero .sub{
+    font-size:1rem;
+    color:var(--cream-dim);
+    letter-spacing:0.06em;
+    max-width:26rem;
+    animation: rise 1.1s 0.3s cubic-bezier(.2,.8,.3,1) both;
+  }
+
+  .scroll-cue{
+    position:absolute; bottom:2.2rem; left:50%; transform:translateX(-50%);
+    font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase;
+    color:var(--crystal);
+    display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+    z-index:2;
+  }
+  .scroll-cue span{
+    width:1px; height:28px; background:linear-gradient(var(--crystal), transparent);
+    animation:down 1.8s ease-in-out infinite;
+  }
+  @keyframes down{
+    0%{ opacity:0; transform:translateY(-6px); }
+    50%{ opacity:1; }
+    100%{ opacity:0; transform:translateY(10px); }
+  }
+
+  /* ---------- SECTIONS GÉNÉRALES ---------- */
+  section.block{
+    position:relative;
+    z-index:2;
+    max-width:640px;
+    margin:0 auto;
+    padding:6.5rem 7vw;
+    text-align:center;
+    background-color:var(--ink);
+  }
+
+  /* ---------- FLEUR ANIMÉE ---------- */
+  .flower-wrap{
+    position:relative;
+    width:220px; height:220px;
+    margin:0 auto 1.5rem;
+  }
+  .petal{
+    position:absolute; top:50%; left:50%;
+    width:60px; height:104px;
+    transform: translate(-50%,-100%) rotate(var(--angle));
+    transform-origin:50% 100%;
+  }
+  .petal span{
+    display:block; width:100%; height:100%;
+    background:linear-gradient(180deg, var(--rose) 0%, var(--crystal) 65%, transparent 100%);
+    border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+    transform-origin:50% 100%;
+    opacity:0;
+    animation:
+      bloom 1.5s cubic-bezier(.2,.8,.3,1) both,
+      sway 6s ease-in-out infinite;
+    animation-delay: var(--delay), calc(var(--delay) + 1.5s);
+  }
+  @keyframes bloom{
+    from{ transform:scale(0.15); opacity:0; }
+    to{ transform:scale(1); opacity:0.92; }
+  }
+  @keyframes sway{
+    0%,100%{ transform:rotate(0deg) scale(1); }
+    50%{ transform:rotate(4deg) scale(1.03); }
+  }
+  .flower-center{
+    position:absolute; top:50%; left:50%;
+    width:34px; height:34px;
+    margin:-17px 0 0 -17px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #fff6df, var(--gold) 55%, #b8863f 100%);
+    box-shadow: 0 0 30px rgba(232,200,136,0.6);
+    opacity:0;
+    animation: bloom-center 1s 1.3s cubic-bezier(.2,.8,.3,1) both;
+    z-index:3;
+  }
+  @keyframes bloom-center{
+    from{ transform:scale(0); opacity:0; }
+    to{ transform:scale(1); opacity:1; }
+  }
+
+  .flower-caption{
+    font-size:0.95rem;
+    color:var(--cream-dim);
+    max-width:24rem;
+    margin:0 auto;
+  }
+
+  /* ---------- CYGNES ---------- */
+  .swans-wrap{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:0.2rem;
+    height:150px;
+    margin:2rem auto 0.5rem;
+  }
+  .swan-bob{
+    display:inline-block;
+    animation:bob 4.2s ease-in-out infinite;
+  }
+  .swan-bob.right{ animation-delay:0.7s; }
+  .swan-glyph{
+    display:inline-block;
+    font-size:4.2rem;
+    filter:drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+  }
+  .swan-glyph.flipped{ transform:scaleX(-1); }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-8px); }
+  }
+
+  .water-line{
+    position:relative;
+    width:220px;
+    height:3px;
+    margin:0 auto;
+    border-radius:50%;
+    background:linear-gradient(90deg, transparent, var(--crystal), transparent);
+    opacity:0.5;
+  }
+  .reflection{
+    display:flex;
+    justify-content:center;
+    gap:0.2rem;
+    transform:scaleY(-1);
+    opacity:0.14;
+    filter:blur(2px);
+    margin-top:2px;
+  }
+  .reflection .swan-glyph{ font-size:2.6rem; }
+
+  .love-text{
+    text-align:left;
+    margin-top:2.6rem;
+  }
+  .love-text p{
+    font-size:1.08rem;
+    line-height:1.95;
+    color:var(--cream);
+    font-weight:300;
+    margin-bottom:1.3rem;
+  }
+  .love-text p:first-of-type::first-letter{
+    font-family:'Cormorant Garamond', serif;
+    font-size:3.2rem;
+    font-weight:600;
+    color:var(--gold);
+    float:left;
+    line-height:0.8;
+    padding-right:0.12em;
+    padding-top:0.08em;
+  }
+  footer{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:5rem 6vw 6rem;
+    color:var(--cream-dim);
+    background-color:var(--ink);
+  }
+  footer .heart{
+    font-size:1.4rem;
+    color:var(--rose);
+    margin-bottom:0.8rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    .petal span, .flower-center{ opacity:1; }
+  }
+
+  @media (max-width:480px){
+    section.block{ padding:4.5rem 6vw; }
+    .swan-glyph{ font-size:3.4rem; }
+    .reflection .swan-glyph{ font-size:2.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="petal-field"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div id="sparkles"></div>
+
+  <div class="gem-wrap">
+    <div class="gem"></div>
+    <div class="gem-facet-line"></div>
+    <span class="gem-number">21</span>
+  </div>
+
+  <p class="eyebrow">Une pierre rare, un an de plus pour </p>
+  <h1>Naïca</h1>
+  
+
+  <div class="scroll-cue"><span></span>défiler</div>
+</section>
+
+<!-- ================= FLEUR ================= -->
+<section class="block" id="fleur">
+  <p class="eyebrow" style="margin-bottom:1.5rem;">Une fleur qui s'ouvre pour toi</p>
+
+  <div class="flower-wrap">
+    <div class="petal" style="--angle:0deg; --delay:0s"><span></span></div>
+    <div class="petal" style="--angle:45deg; --delay:0.08s"><span></span></div>
+    <div class="petal" style="--angle:90deg; --delay:0.16s"><span></span></div>
+    <div class="petal" style="--angle:135deg; --delay:0.24s"><span></span></div>
+    <div class="petal" style="--angle:180deg; --delay:0.32s"><span></span></div>
+    <div class="petal" style="--angle:225deg; --delay:0.4s"><span></span></div>
+    <div class="petal" style="--angle:270deg; --delay:0.48s"><span></span></div>
+    <div class="petal" style="--angle:315deg; --delay:0.56s"><span></span></div>
+    <div class="flower-center"></div>
+  </div>
+
+  <!-- [À MODIFIER] : change cette légende si tu veux -->
+  <p class="flower-caption">
+    Comme une fleur qui ne s'ouvre qu'une fois, pour la bonne lumière voilà comment tu illumines tout ce qui t'entoure, Naïca.
+  </p>
+</section>
+
+<!-- ================= CYGNES & LETTRE D'AMOUR ================= -->
+<section class="block" id="cygnes">
+  <p class="eyebrow" style="margin-bottom:0.5rem;">Une histoire de cygnes</p>
+
+  <div class="swans-wrap">
+    <span class="swan-bob"><span class="swan-glyph">🦢</span></span>
+    <span class="swan-bob right"><span class="swan-glyph flipped">🦢</span></span>
+  </div>
+  <div class="water-line"></div>
+  <div class="reflection">
+    <span class="swan-glyph">🦢</span>
+    <span class="swan-glyph flipped">🦢</span>
+  </div>
+
+  <div class="love-text">
+    
+    <p>
+      On dit que les cygnes choisissent, une seule fois dans leur vie, l'être
+      avec qui ils glisseront sur l'eau pour toujours. Ce n'est pas un hasard
+      ni une habitude : c'est un choix qu'ils renouvellent chaque matin, à
+      chaque saison, sur chaque lac qu'ils traversent. Ils ne cherchent pas
+      la perfection chez l'autre ils apprennent simplement à nager au même
+      rythme, à tourner la tête au même moment vers le soleil qui se lève,
+      à se taire ensemble quand les mots ne sont plus nécessaires.
+    </p>
+    <p>
+      Quand deux cygnes rapprochent leur cou, ils dessinent sans le savoir
+      la forme d'un cœur au dessus de l'eau. Ce n'est pas une pose : c'est
+      simplement ce qui arrive, naturellement, quand deux êtres se tournent
+      l'un vers l'autre avec assez de confiance pour baisser leur garde. Je
+      crois que c'est un peu ce que nous faisons, toi et moi, sans même y
+      penser nous tournons nos cous, nos regards, nos vies, l'un vers
+      l'autre, et il en ressort quelque chose qui ressemble à de l'amour.
+    </p>
+    <p>
+      Les cygnes ne sont pas parfaits. Ils se disputent un territoire,
+      claquent du bec, ébouriffent leurs plumes quand quelque chose les
+      dérange. Mais ils reviennent toujours l'un vers l'autre, parce que la
+      tempête sur l'eau ne dure jamais aussi longtemps que la vie qu'ils ont
+      choisi de bâtir ensemble. Et quand l'un des deux s'éloigne un instant,
+      l'autre attend, patient, sachant qu'il reviendraparce qu'ils se
+      sont promis, sans un mot, de ne jamais vraiment se quitter.
+    </p>
+    <p>
+      Il y a aussi cette image que je n'oublie pas : quand un cygne se penche
+      vers l'eau, il ne voit pas seulement son reflet, il voit celui qui
+      nage à côté de lui, mêlé au sien. Deux silhouettes qui se confondent
+      à la surface, au point qu'on ne sait plus où commence l'un et où finit
+      l'autre. C'est peut-être ça, aimer vraiment quelqu'un : arrêter de se
+      regarder soi-même dans l'eau, et commencer à s'y voir à deux.
+    </p>
+    <p>
+      Certains cygnes migrent, parcourent des centaines de kilomètres, se
+      perdent parfois de vue dans le vent et les nuages. Mais ils se
+      retrouvent toujours au même endroit, à la même saison, comme s'ils
+      avaient gardé une carte secrète l'un de l'autre. La distance ne les
+      efface pas, elle les rend seulement plus certains de vouloir revenir.
+      Je pense à ça chaque fois que la vie nous éloigne un peu, toi et moi :
+      je sais où te retrouver, et j'y reviendrai toujours.
+    </p>
+    <p>
+      Et quand vient le temps de protéger ce qui compte, le cygne devient
+      autre chose. Il n'est plus seulement gracieux, il devient courage : il
+      déploie ses ailes, il fait front, il ne recule pas. J'espère être ça
+      pour toi aussi, pas seulement quelqu'un qui glisse à tes côtés dans
+      les beaux jours, mais quelqu'un qui se tient devant toi quand il le
+      faut, sans hésiter.
+    </p>
+    <p>
+      Vingt-et-un ans, Naïca, c'est un âge où l'on commence à choisir vraiment
+      qui l'on veut devenir, et avec qui on veut avancer. Je ne sais pas
+      encore ce que la vie nous réserve, ni sur quels lacs elle nous mènera,
+      mais je sais que je veux continuer à nager à ton rythme, à tourner la
+      tête vers ce que tu regardes, à dessiner avec toi, jour après jour,
+      cette forme silencieuse que seuls deux cœurs tournés l'un vers l'autre
+      savent créer.
+    </p>
+    <p>
+      Je veux être le cygne qui reste, celui qui revient de chaque voyage,
+      qui apprend ton silence autant que tes mots, qui choisit encore et
+      encore, sans jamais que ce choix ne devienne une habitude. Pas parce
+      qu'on me l'a demandé, pas par confort, mais parce que chaque matin,
+      en te regardant, je referais exactement le même choix.
+    </p>
+    <p>
+      Alors aujourd'hui, ce n'est pas seulement ton anniversaire que je
+      célèbrec'est toi, telle que tu es, avec ta lumière et tes tempêtes,
+      et la chance immense que j'ai de nager à tes côtés. Joyeux
+      anniversaire, mon cygne. Puissions-nous glisser encore longtemps sur
+      la même eau, et dessiner, saison après saison, ce cœur silencieux que
+      nous seuls savons voir.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="heart">♥</div>
+  <p class="serif" style="font-style:italic; font-size:1.2rem; color:var(--cream);">
+    Joyeux 21e anniversaire, Ma Naïca. 
+  </p>
+</footer>
+
+<script>
+  // Étincelles dans le hero
+  const sparkleContainer = document.getElementById('sparkles');
+  for (let i = 0; i < 40; i++){
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.animationDuration = (3 + Math.random() * 3) + 's';
+    sparkleContainer.appendChild(s);
+  }
+
+  // Pétales flottants en fond, sur toute la page
+  const petalField = document.getElementById('petal-field');
+  const petalCount = 18;
+  for (let i = 0; i < petalCount; i++){
+    const p = document.createElement('div');
+    p.className = 'drift-petal';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (10 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 14) + 's';
+    p.style.transform = 'rotate(' + Math.floor(Math.random()*360) + 'deg)';
+    p.style.opacity = (0.2 + Math.random()*0.3).toFixed(2);
+    petalField.appendChild(p);
+  }
+</script>
+
+</body>
+</html>
